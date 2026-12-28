@@ -1,0 +1,22 @@
+{
+  "naam": "Superior in Noctem",
+  "logo": "/assets/overig/Wapen_S.I.N..png",
+  "instagram": "https://www.instagram.com/heerendispuutsin/",
+  "contact": {
+    "titel": "Keertje meeborrelen?",
+    "email": "sin.vidar@gmail.com",
+    "telefoons": [
+      {
+        "label": "Telefoonnummer Ab Actis",
+        "nummer": "+31 6 36 35 71 17"
+      }
+    ]
+  },
+  "kleuren": {
+    "achtergrond": "#060b26",
+    "vlakken": "#0a113a",
+    "accent": "#ffffff",
+    "tekst": "#e0e0e0"
+  },
+  "titel_lettertype": "Racing Sans One"
+}

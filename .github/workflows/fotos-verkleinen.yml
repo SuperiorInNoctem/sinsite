@@ -1,0 +1,45 @@
+# Verkleint nieuwe foto's nadat iemand ze heeft geüpload.
+# Gaat dit ooit stuk, dan blijft de site gewoon werken. Foto's zijn dan alleen groter.
+name: Foto's verkleinen
+
+on:
+  push:
+    branches: [main]
+    paths: ["assets/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: fotos-verkleinen
+
+jobs:
+  verkleinen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ImageMagick installeren
+        run: sudo apt-get update -q && sudo apt-get install -y -q imagemagick
+
+      - name: Foto's verkleinen
+        run: bash .github/scripts/verklein-fotos.sh
+
+      - name: Opslaan en site opnieuw publiceren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Niets te verkleinen."
+            exit 0
+          fi
+          git config user.name "Foto's verkleinen"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -am "Foto's verkleind"
+          git pull -q --rebase
+          git push -q
+          # Een wijziging door dit proces publiceert GitHub niet vanzelf, dus vragen we erom.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

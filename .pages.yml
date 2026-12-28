@@ -1,0 +1,358 @@
+# Instellingen voor Pages CMS (app.pagescms.org).
+# Dit bestand bepaalt welke invulvelden redacteuren zien.
+# Let op: de naam achter "name" moet gelijk zijn aan de naam in de map "data".
+
+settings:
+  content:
+    merge: true
+  site:
+    url: https://superiorinnoctem.nl
+  commit:
+    templates:
+      create: "Nieuw: {filename}"
+      update: "Aangepast: {filename}"
+      delete: "Verwijderd: {filename}"
+
+media:
+  - name: leden
+    label: Foto's van leden
+    icon: UserGroup
+    input: assets/leden
+    output: /assets/leden
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+  - name: algemeen
+    label: Andere foto's
+    icon: Image01
+    input: assets/home
+    output: /assets/home
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+  - name: overig
+    label: Logo's
+    icon: Shield01
+    input: assets/overig
+    output: /assets/overig
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+components:
+  # De blokken waarmee je de homepagina en extra pagina's opbouwt
+  foto_groot:
+    label: Grote foto met titel
+    type: object
+    fields:
+      - name: foto
+        label: Foto
+        description: Een liggende foto werkt het best.
+        type: image
+        required: true
+        options: { media: algemeen }
+      - name: titel
+        label: Titel over de foto
+        description: Mag leeg blijven.
+        type: string
+
+  tellers:
+    label: Tellers
+    type: object
+    fields:
+      - name: tellers
+        label: Tellers
+        type: object
+        list:
+          max: 4
+          collapsible: { collapsed: true, summary: "{titel}" }
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: getal
+            label: Getal
+            type: number
+          - name: vanaf_jaar
+            label: Of tel vanzelf vanaf dit jaar
+            description: Vul 2012 in en de teller loopt elk jaar vanzelf op. Laat anders leeg.
+            type: number
+          - name: plus
+            label: Plusje achter het getal
+            type: boolean
+
+  collage:
+    label: Fotocollage met tekst
+    type: object
+    fields:
+      - name: kop
+        label: Kop
+        type: string
+      - name: tekst
+        label: Tekst naast de foto's
+        type: text
+      - name: fotos
+        label: Foto's
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "Foto {index} ({formaat})" }
+        fields:
+          - name: foto
+            label: Foto
+            type: image
+            required: true
+            options: { media: algemeen }
+          - name: formaat
+            label: Formaat
+            type: select
+            default: normaal
+            options:
+              values:
+                - { value: normaal, label: Normaal }
+                - { value: breed, label: Breed (twee vakken naast elkaar) }
+                - { value: hoog, label: Hoog (twee vakken onder elkaar) }
+
+  tekst:
+    label: Tekst
+    type: object
+    fields:
+      - name: kop
+        label: Kop
+        type: string
+      - name: tekst
+        label: Tekst
+        type: rich-text
+        options: { format: html, media: false, switcher: false }
+
+  foto:
+    label: Losse foto
+    type: object
+    fields:
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+        options: { media: algemeen }
+      - name: bijschrift
+        label: Bijschrift
+        type: string
+
+  knop:
+    label: Knop
+    type: object
+    fields:
+      - name: tekst
+        label: Tekst op de knop
+        type: string
+        required: true
+      - name: link
+        label: Waar gaat de knop naartoe?
+        description: "Bijvoorbeeld https://forms.gle/... of /leden.html"
+        type: string
+        required: true
+
+  blokken:
+    label: Blokken
+    description: De onderdelen van de pagina, van boven naar beneden. Sleep ze om de volgorde te veranderen.
+    type: block
+    list:
+      collapsible: { collapsed: true, summary: "{index}. {titel}{kop}{bijschrift}" }
+    blocks:
+      - { name: foto_groot, component: foto_groot }
+      - { name: tellers, component: tellers }
+      - { name: collage, component: collage }
+      - { name: tekst, component: tekst }
+      - { name: foto, component: foto }
+      - { name: knop, component: knop }
+
+content:
+  - name: leden
+    label: Leden
+    icon: UserGroup
+    type: file
+    path: data/leden.json
+    operations: false
+    site: { path: /leden.html }
+    fields:
+      - name: titel
+        label: Titel van de pagina
+        type: string
+        required: true
+      - name: lichtingen
+        label: Lichtingen
+        description: De huidige leden. Een nieuwe lichting voeg je onderaan toe.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{naam}" }
+        fields:
+          - name: naam
+            label: Naam van de lichting
+            type: string
+            required: true
+          - name: leden
+            label: Leden
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{naam}" }
+            fields:
+              - name: naam
+                label: Naam
+                type: string
+                required: true
+              - name: studie
+                label: Studie
+                type: string
+              - name: foto
+                label: Foto
+                description: Zonder foto komen de voorletters in het rondje.
+                type: image
+                options: { media: leden }
+      - name: oudleden_titel
+        label: Titel boven de oud-leden
+        type: string
+        required: true
+      - name: oudleden
+        label: Oud-leden
+        description: Per lichting één groepsfoto met de namen eronder.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{naam}" }
+        fields:
+          - name: naam
+            label: Naam van de lichting
+            type: string
+            required: true
+          - name: foto
+            label: Groepsfoto
+            type: image
+            options: { media: leden }
+          - name: namen
+            label: Namen op de foto, van links naar rechts
+            description: Zet een komma tussen de namen. "v.l.n.r." komt er vanzelf voor.
+            type: text
+          - name: missend
+            label: Wie ontbreekt op de foto?
+            description: Mag leeg blijven.
+            type: text
+          - name: groot
+            label: Groot bovenaan tonen
+            description: Nu alleen aan bij de oprichters.
+            type: boolean
+
+  - name: home
+    label: Homepagina
+    icon: Home01
+    type: file
+    path: data/home.json
+    operations: false
+    site: { path: / }
+    fields:
+      - name: blokken
+        component: blokken
+      - name: lied
+        label: Lied in de balk bovenaan
+        type: object
+        collapsible: { collapsed: true, summary: Lied in de balk bovenaan }
+        fields:
+          - name: tonen
+            label: Balk tonen
+            type: boolean
+          - name: intro
+            label: Eerst voorbij laten rollen
+            type: string
+          - name: tekst
+            label: Daarna woord voor woord
+            type: text
+          - name: slot
+            label: Blijft aan het einde staan
+            type: string
+
+  - name: paginas
+    label: Extra pagina's
+    icon: Files01
+    type: file
+    path: data/paginas.json
+    operations: false
+    fields:
+      - name: paginas
+        label: Pagina's
+        description: Bijvoorbeeld voor een lustrum of een gala.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{titel}" }
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: adres
+            label: Adres
+            description: "Vul **lustrum** in voor superiorinnoctem.nl/lustrum"
+            type: string
+            required: true
+            pattern:
+              regex: "^[a-z0-9-]+$"
+              message: Gebruik alleen kleine letters, cijfers en streepjes.
+          - name: in_menu
+            label: In het menu zetten
+            type: boolean
+          - name: blokken
+            component: blokken
+
+  - name: instellingen
+    label: Contact en uiterlijk
+    icon: Settings01
+    type: file
+    path: data/instellingen.json
+    operations: false
+    fields:
+      - name: contact
+        label: Contact (onderaan elke pagina)
+        type: object
+        fields:
+          - name: titel
+            label: Kop
+            type: string
+          - name: email
+            label: E-mailadres
+            type: string
+          - name: telefoons
+            label: Telefoonnummers
+            type: object
+            list:
+              collapsible: { collapsed: false, summary: "{label}" }
+            fields:
+              - name: label
+                label: Van wie?
+                type: string
+                required: true
+              - name: nummer
+                label: Nummer
+                type: string
+                required: true
+      - name: instagram
+        label: Link naar Instagram
+        type: string
+      - name: naam
+        label: Naam van het dispuut
+        type: string
+        required: true
+      - name: logo
+        label: Logo
+        type: image
+        options: { media: overig }
+      - name: kleuren
+        label: Kleuren
+        type: object
+        collapsible: { collapsed: true, summary: Kleuren }
+        fields:
+          - { name: achtergrond, label: Achtergrond, type: color }
+          - { name: vlakken, label: Balken en vlakken, type: color }
+          - { name: accent, label: Titels en randen, type: color }
+          - { name: tekst, label: Gewone tekst, type: color }
+      - name: titel_lettertype
+        label: Lettertype van de titels
+        type: select
+        options:
+          values: [Racing Sans One, Georgia, Impact, Arial]

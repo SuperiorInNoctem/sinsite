@@ -1,0 +1,70 @@
+{
+  "lied": {
+    "tonen": true,
+    "intro": "WEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "tekst": "komen uit het zuiden bij het Tilburgse kanaal, de een ligt op het water en de ander zuipt zich kaal. Vrijgevochten, zelfgekozen wit en donkerblauw, trots en onverschrokken blijven wij de kleuren trouw.",
+    "slot": "SUPERIOR IN NOCTEM"
+  },
+  "blokken": [
+    {
+      "_block": "foto_groot",
+      "foto": "/assets/home/Disputenronde.jpeg",
+      "titel": "S.I.N."
+    },
+    {
+      "_block": "tellers",
+      "tellers": [
+        {
+          "titel": "(Oud-)leden",
+          "getal": 70,
+          "plus": false
+        },
+        {
+          "titel": "Jaar oud",
+          "vanaf_jaar": 2012,
+          "plus": false
+        },
+        {
+          "titel": "Activiteiten per jaar",
+          "getal": 100,
+          "plus": true
+        }
+      ]
+    },
+    {
+      "_block": "collage",
+      "kop": "Dispuut sinds 2012",
+      "tekst": "“In 2012 besloten een aantal eerstejaars Vidraten om niet in te gaan op de uitnodigingen van de traditionele disputen. Ze voelden er meer voor om samen hun eigen pad uit te stippelen. Enkele jaren verder staat er een dispuut met haar eigen kleuren, tradities en gewoontes met nog steeds dezelfde ambities, drang en gedrevenheid naar eigen karakter.”",
+      "fotos": [
+        {
+          "foto": "/assets/home/Buitendag.jpeg",
+          "formaat": "normaal"
+        },
+        {
+          "foto": "/assets/home/sinvakantie.jpg",
+          "formaat": "normaal"
+        },
+        {
+          "foto": "/assets/home/Kas_gesneuveld.jpg",
+          "formaat": "hoog"
+        },
+        {
+          "foto": "/assets/home/Zopie_mdm.jpg",
+          "formaat": "breed"
+        },
+        {
+          "foto": "/assets/home/Datediner_26.jpg",
+          "formaat": "normaal"
+        },
+        {
+          "foto": "/assets/home/skivakantie.jpg",
+          "formaat": "normaal"
+        },
+        {
+          "foto": "/assets/home/Paaspop23.jpeg",
+          "formaat": "breed"
+        }
+      ]
+    }
+  ]
+}

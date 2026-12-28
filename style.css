@@ -5,6 +5,7 @@
     --accent-color: #ffffff; /* Helder wit als accent */
     --text-light: #e0e0e0; /* Lichtgrijs voor beter leesbare tekst */
     --text-white: #ffffff;
+    --titel-font: 'Racing Sans One';
 }
 
 /* --- BASIS OPMAAK --- */
@@ -141,7 +142,7 @@ body {
     left: 50%;
     transform: translate(-50%, -50%); 
     
-    font-family: 'Racing Sans One', sans-serif;
+    font-family: var(--titel-font), sans-serif;
     font-size: 17rem; 
     color: var(--accent-color);
     letter-spacing: 15px; 
@@ -181,7 +182,7 @@ body {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 gelijke kolommen naast elkaar */
+    grid-template-columns: repeat(var(--kolommen, 3), 1fr); /* Even veel kolommen als tellers */
     gap: 2rem;
     max-width: 1100px;
     margin: 0 auto;
@@ -215,7 +216,7 @@ body {
 }
 
 .stat-nummer {
-    font-family: 'Racing Sans One', sans-serif;
+    font-family: var(--titel-font), sans-serif;
     font-size: 3.8rem;
     color: var(--accent-color);
     line-height: 1;
@@ -240,7 +241,7 @@ body {
 }
 
 .lied-container {
-    font-family: 'Racing Sans One', sans-serif;
+    font-family: var(--titel-font), sans-serif;
     font-size: 1.35rem; 
     color: var(--text-white);
     text-transform: uppercase;
@@ -338,7 +339,7 @@ body {
 
 /* De titel "Neem Contact Op" */
 .footer h2 {
-    font-family: 'Racing Sans One', sans-serif;
+    font-family: var(--titel-font), sans-serif;
     color: var(--text-white);
     font-size: 2rem;
     margin-bottom: 1.2rem; /* Was veel groter (vaak 2.5rem of 3rem) */
@@ -421,8 +422,9 @@ body {
 
 /* --- LEDEN FOTO STYLING --- */
 .lid-foto {
-    width: 200px;
-    height: 200px;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1;
     object-fit: cover;
     border-radius: 50%;
     margin: 0 auto 1rem auto;
@@ -433,6 +435,7 @@ body {
 /* --- LEDEN GRID (Alles op één rij) --- */
 .leden-grid {
     display: flex;
+    flex-wrap: wrap; /* Past het niet op één rij, dan gaat de rest naar de volgende */
     justify-content: center; /* Centreert de leden altijd netjes, ook als het er maar 3 zijn */
     gap: 1.5rem; /* Ruimte tussen de kaartjes, iets kleiner zodat 5 makkelijk passen */
     max-width: 1200px; /* De container iets breder gemaakt om 5 leden de ruimte te geven */
@@ -440,7 +443,7 @@ body {
 }
 
 .lid-kaart {
-    flex: 1; 
+    flex: 1 1 170px; 
     max-width: 220px; 
     min-width: 170px; 
     
@@ -465,6 +468,7 @@ body {
 .lid-kaart p {
     color: rgba(255, 255, 255, 0.5);
     font-size: 0.8rem;
+    overflow-wrap: anywhere; /* Lange studienamen blijven binnen het kaartje */
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -480,7 +484,7 @@ body {
 }
 
 .alumni-titel {
-    font-family: 'Racing Sans One', sans-serif;
+    font-family: var(--titel-font), sans-serif;
     color: var(--accent-color);
     font-size: 2.2rem;
     text-transform: uppercase;
@@ -698,7 +702,7 @@ body {
 
     .stats-grid {
         display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important; /* Dwingt 3 gelijke kolommen naast elkaar af! */
+        grid-template-columns: repeat(var(--kolommen, 3), 1fr) !important; /* Even veel kolommen als tellers */
         gap: 0.5rem !important; /* Compacte tussenruimte */
     }
 
@@ -748,6 +752,7 @@ body {
     }
 
     .lid-kaart {
+        flex: none;
         width: 100% !important;
         max-width: 280px !important; /* Ideale breedte voor een verticaal scherm */
     }
@@ -891,5 +896,178 @@ body {
     }
     .lied-container {
         font-size: 1rem; 
+    }
+}
+
+/* ==========================================================================
+   PAGINA'S UIT DE MAP "DATA"
+   ========================================================================== */
+#inhoud {
+    min-height: 80vh; /* Voorkomt dat de onderkant omhoog springt tijdens het laden */
+}
+
+#inhoud.zonder-lied {
+    padding-top: 76px; /* Ruimte voor de vaste menubalk */
+}
+
+/* --- LEDENPAGINA --- */
+#inhoud .leden-sectie {
+    padding: 64px 5% 100px; /* Smallere randen, zodat vijf leden naast elkaar passen */
+}
+
+.leden-sectie h2 {
+    font-family: var(--titel-font), sans-serif;
+    letter-spacing: 3px;
+}
+
+.lichting-container {
+    margin-top: 5rem;
+}
+
+.leden-sectie h2 + .lichting-container {
+    margin-top: 4rem;
+}
+
+.lichting-titel {
+    color: var(--accent-color);
+    font-family: var(--titel-font), sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+
+.lid-kaart p {
+    margin: 0 -0.5rem; /* Gebruikt de volle breedte van het kaartje */
+}
+
+.lid-zonder-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+    font-family: var(--titel-font), sans-serif;
+    font-size: 3.5rem;
+}
+
+/* --- LOSSE BLOKKEN --- */
+.hero-img.staand {
+    max-height: 85vh; /* Een staande foto vult anders meer dan het hele scherm */
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.hero-titel-lang {
+    font-size: clamp(3rem, 9vw, 8rem);
+    letter-spacing: 4px;
+    line-height: 1.1;
+    text-align: center;
+    width: 90%;
+}
+
+.smal-blok {
+    padding-top: 70px;
+    padding-bottom: 40px;
+}
+
+.lopende-tekst {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.lopende-tekst > * + * {
+    margin-top: 1rem;
+}
+
+.lopende-tekst ul,
+.lopende-tekst ol {
+    padding-left: 1.5rem;
+}
+
+.lopende-tekst a {
+    color: var(--accent-color);
+}
+
+.foto-blok {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 5%;
+    text-align: center;
+}
+
+.losse-foto {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 4px;
+}
+
+.foto-blok figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.knop-blok {
+    padding: 30px 5% 70px;
+    text-align: center;
+}
+
+.melding p {
+    margin-bottom: 2rem;
+}
+
+/* --- MENUKNOP (alleen op telefoons, en alleen met extra pagina's) --- */
+.menu-knop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    #inhoud.zonder-lied {
+        padding-top: 65px;
+    }
+
+    #inhoud .leden-sectie {
+        padding: 75px 6% 4rem;
+    }
+
+    .hero-titel-lang {
+        top: 55%;
+        font-size: 2.4rem !important;
+        letter-spacing: 2px !important;
+    }
+
+    .menu-knop {
+        display: block;
+        padding: 0.4rem 0.9rem;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 4px;
+        color: var(--accent-color);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    .met-knop .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+        padding: 1.5rem 5%;
+        background-color: var(--primary-color);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .met-knop.menu-open .nav-links {
+        display: flex;
     }
 }
